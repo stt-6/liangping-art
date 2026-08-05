@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>梁平木版年画 - 制作技艺</title>
+    <style>
+        /* --- 基础样式 --- */
+        :root {
+            --bg-color: #fdfcf8; /* 米宣纸色背景 */
+            --text-primary: #333;
+            --text-secondary: #555;
+            --accent-color: #5A0808; /* 深红色高亮 */
+            --card-border: #e0ddd5;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "SimSun", "Songti SC", "Noto Serif SC", serif; /* 使用衬线体体现古风 */
+            background-color: var(--bg-color);
+            background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png'); /* 可选：纸张纹理 */
+            color: var(--text-primary);
+        }
+
+        /* --- 导航栏 --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 200px;
+            background: rgba(255, 255, 255, 0.5);
+            border-bottom: 1px solid #dcdcdc;
+			 position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            background: black;
+            color: white;
+            padding: 2px 5px;
+            border-radius: 4px;
+            
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+			margin: 0;
+            padding: 0;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-size: 16px;
+            padding-bottom: 5px;
+            transition:0.3s;
+        }
+
+        nav a.active {
+			color: var(--accent-color);
+            border-bottom: 2px solid var(--accent-color);
+           
+        }
+		nav a:hover {
+            color: var(--accent-color);
+            
+        }
+
+        /* --- 主内容区 --- */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        h1.section-title {
+            font-size: 36px;
+            color: #4a3b32; /* 深棕色 */
+            margin-bottom: 60px;
+            letter-spacing: 2px;
+        }
+
+        /* --- 步骤卡片容器 --- */
+        #process-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 10px;
+           
+        }
+
+        /* --- 单个卡片样式 --- */
+        .step-card {
+            background: #fff;
+            border: 1px solid var(--card-border);
+            padding: 10px;
+            width: 260px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        /* 图片容器 */
+        .image-frame {
+            width: 100%;
+            height: 350px; /* 根据原图比例调整 */
+            overflow: hidden;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            background-color: #eee;
+        }
+
+        .image-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: sepia(0.2); /* 轻微复古滤镜 */
+        }
+
+        /* 文字内容 */
+        .step-info h3 {
+            font-size: 18px;
+            margin: 10px 0;
+            color: #2c2c2c;
+        }
+
+        .step-info span.en {
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            color: #888;
+            font-weight: normal;
+        }
+
+        .step-info p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+            margin-top: 5px;
+        }
+
+        /* --- 箭头样式 --- */
+        .arrow {
+            font-size: 24px;
+            color: #999;
+            margin-top: 180px; /* 垂直居中于图片附近 */
+            padding: 0 10px;
+
+        }
+
+        /* --- 响应式 --- */
+        @media (max-width: 900px) {
+            .arrow { display: none; } /* 移动端隐藏箭头 */
+            #process-container { flex-direction: column; align-items: center; }
+            .step-card { width: 100%; max-width: 350px; margin-bottom: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><span class="logo-icon">梁</span> 梁平木版年画</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">首页</a ></li>
+                <li><a href="../website_liang/liang_lishiyuanyuan.html">历史渊源</a ></li>
+                <li><a href="#" class="active">制作技艺</a ></li>
+                <li><a href="../website_liang/liang_zixundongtai.html">资讯动态</a ></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1 class="section-title">匠心独运 · 四步成画</h1>
+        
+        <div id="process-container"></div>
+    </main>
+
+    <script>
+        // 1. 定义数据 (模拟从后台获取或硬编码)
+        // 注意：这里的图片使用的是占位图，你需要替换成你本地的真实图片路径
+        const stepsData = [
+            {
+                id: 1,
+                title: "壹 · 绘稿",
+                en: "Sketching",
+                desc: "勾勒线条，确立底稿",
+                // 为了演示，我使用了网络占位图，请替换为你上传的图片
+                img: "image/zzjy1.png" 
+            },
+            {
+                id: 2,
+                title: "贰 · 刻版",
+                en: "Carving",
+                desc: "以刀代笔，精雕细琢",
+                img: "image/zzjy2.png"
+            },
+            {
+                id: 3,
+                title: "叁 · 套印",
+                en: "Printing",
+                desc: "一色一版，层层套印",
+                img: "image/zzjy3.png"
+            },
+            {
+                id: 4,
+                title: "肆 · 点睛",
+                en: "Finishing",
+                desc: "画龙点睛，神采飞扬",
+                img: "image/zzjy4.png"
+            }
+        ];
+
+        // 2. 获取容器
+        const container = document.getElementById('process-container');
+
+        // 3. 渲染函数
+        function renderSteps(data) {
+            let htmlContent = '';
+
+            data.forEach((step, index) => {
+                // 生成卡片 HTML
+                const cardHtml = `
+                    <div class="step-card">
+                        <div class="image-frame">
+                            <img src="${step.img}" alt="${step.title}">
+                        </div>
+                        <div class="step-info">
+                            <h3>${step.title} <span class="en">(${step.en})</span></h3>
+                            <p>${step.desc}</p >
+                        </div>
+                    </div>
+                `;
+
+                htmlContent += cardHtml;
+
+                // 如果不是最后一张卡片，添加箭头
+                if (index < data.length - 1) {
+                    htmlContent += `<div class="arrow">→</div>`;
+                }
+            });
+
+            container.innerHTML = htmlContent;
+        }
+
+        // 4. 执行渲染
+        renderSteps(stepsData);
+        
+        console.log("页面渲染完成，请替换 stepsData 中的图片链接以完美还原。");
+		
+		// 定义卡片对应的链接列表（顺序与卡片渲染顺序一致）
+const cardLinks = [
+  'https://image.cqrb.cn/2025-01-31/1738292644206_0.780606433631966.mp4', // 绘稿步骤链接
+  'https://image.cqrb.cn/2025-01-31/1738292644206_0.780606433631966.mp4', // 刻版步骤链接
+  'https://image.cqrb.cn/2025-01-31/1738292644206_0.780606433631966.mp4'  // 套印步骤链接
+];
+
+// 获取所有卡片元素
+const cards = document.querySelectorAll('.step-card');
+
+// 遍历卡片并绑定对应链接的点击事件
+cards.forEach((card, index) => {
+  // 提示可点击的鼠标样式
+  card.style.cursor = 'pointer';
+  // 绑定点击跳转事件
+  card.addEventListener('click', () => {
+    // 若index超出链接列表长度，默认跳转到第一个链接
+    const targetLink = cardLinks[index] || cardLinks[0];
+    window.location.href = targetLink;
+    // 如需新标签页打开，替换为：window.open(targetLink, '_blank');
+  });
+});
+    </script>
+</body>
+</html>

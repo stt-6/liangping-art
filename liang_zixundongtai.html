@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>梁平木版年画 - 资讯动态</title>
+    <style>
+        /* --- 1. 全局基础样式 (复用上一页风格) --- */
+        :root {
+            --bg-color: #f7f5f0; /* 米纸底色 */
+            --wood-dark: #4e342e; /* 深木色 */
+            --wood-light: #8d6e63; /* 浅木色 */
+            --text-main: #333;
+            --text-date: #888;
+            --accent-red:#5A0808; /* 印章红 */
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+           font-family: "SimSun", "Songti SC", "Noto Serif SC", serif; /* 使用衬线体体现古风 */
+            background-color: var(--bg-color);
+            color: var(--text-main);
+        }
+
+        /* --- 2. 导航栏 (保持一致) --- */
+        header {
+           display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 200px;
+            background: rgba(255, 255, 255, 0.5);
+            border-bottom: 1px solid #dcdcdc;
+            position: sticky;
+            top: 0;
+            z-index: 100
+        }
+
+        .logo { font-size: 24px; font-weight: bold; display: flex; align-items: center; gap: 10px; }
+        .logo span { background: #000; color: #fff; padding: 2px 5px; border-radius: 4px; }
+
+        nav ul { list-style: none;
+			display: flex;
+			gap: 30px; margin: 0; 
+			
+		}
+        nav a { text-decoration: none;
+			color: #555;
+			font-size: 16px;
+			padding-bottom: 5px; 
+			transition: 0.3s;
+		}
+        nav a.active {  color: var(--accent-red);
+			border-bottom: 2px solid var(--accent-red);
+		}
+		nav a:hover {
+            color: var(--accent-red);
+            
+        }
+        /* --- 3. 顶部标题栏 (木纹风格) --- */
+        .page-banner {
+            background: linear-gradient(to bottom, #6d4c41, #5d4037); /* 模拟木色背景 */
+            color: #f0e6d2; /* 浅金色文字 */
+            text-align: center;
+            padding: 40px 0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        /* 模拟木纹纹理（CSS简单模拟） */
+        .page-banner::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.05) 0px, transparent 2px, transparent 10px);
+            opacity: 0.3;
+        }
+
+        .banner-title {
+            font-size: 50px;
+            margin: 0;
+            letter-spacing: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+            position: relative;
+            z-index: 1;
+            font-family: "LiSu", "Kaiti", serif; /* 隶书或楷体 */
+			text-align: center;
+        }
+
+        .year-stamp {
+            font-size: 35px;
+            color: var(--accent-red);
+            font-weight: bold;
+            border: 2px solid var(--accent-red);
+            padding: 2px 8px;
+            border-radius: 4px;
+            transform: rotate(-5deg);
+            display: inline-block;
+            margin-left: 10px;
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* --- 4. 主体布局 (左右分栏) --- */
+        .main-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            display: flex;
+            gap: 30px;
+            padding: 0 20px;
+        }
+
+        /* 左侧：焦点图 */
+        .featured-section {
+            flex: 5;
+            position: relative;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            height: 450px;
+        }
+
+        .featured-section img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .featured-section:hover img { transform: scale(1.02); }
+
+        .featured-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            color: #fff;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .featured-overlay h3 { margin: 0 0 10px 0; font-size: 24px; }
+        .featured-overlay p { margin: 0; font-size: 14px; opacity: 0.9; line-height: 1.5; }
+
+        /* 右侧：新闻列表框 */
+        .news-list-section {
+            flex: 4;
+            background: #fff;
+            border: 2px solid #d7ccc8; /* 浅边框 */
+            padding: 20px;
+            position: relative;
+            /* 模拟中式边框装饰 */
+            box-shadow: 0 0 0 4px #fff inset, 0 0 0 5px #d7ccc8 inset; 
+        }
+
+        /* 列表样式 */
+        .news-list {
+            list-style: none;
+            padding: 0;
+            margin: 10px 0 0 0;
+			line-height: inherit;
+        }
+
+        .news-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px dashed #ddd;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .news-item:hover {
+            background-color: #fafafa;
+        }
+
+        .news-item:last-child { border-bottom: none; }
+
+        .news-title {
+            font-size: 16px;
+            color: #444;
+            display: flex;
+            align-items: center;
+        }
+
+        /* 列表前的小圆点 */
+        .news-title::before {
+            content: "•";
+            color: var(--wood-light);
+            font-size: 20px;
+            margin-right: 10px;
+            line-height: 1;
+        }
+
+        .news-date {
+            font-size: 14px;
+            color: #999;
+            font-family: Arial, sans-serif; /* 日期用无衬线字体更清晰 */
+            min-width: 90px;
+            text-align: right;
+        }
+
+        /* 响应式 */
+        @media (max-width: 900px) {
+            .main-container { flex-direction: column; }
+            .featured-section { height: 300px; }
+        }
+		.news-title a:hover { color:#5A0808; text-decoration: underline;}
+       .news-title a{ color:#000000; text-decoration: none;}
+       
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><span>梁</span> 梁平木版年画</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">首页</a ></li>
+                <li><a href="../website_liang/liang_lishiyuanyuan.html">历史渊源</a ></li>
+                <li><a href="../website_liang/liang_zhizuojiyi.html">制作技艺</a ></li>
+                <li><a href="#" class="active">资讯动态</a ></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="page-banner">
+        <h1 class="banner-title">
+            资讯动态 - 传承与发展
+            <span class="year-stamp">2025</span>
+        </h1>
+    </div>
+
+    <div class="main-container">
+        
+        <div class="featured-section" id="featured-area">
+            </div>
+
+        <div class="news-list-section">
+            <ul class="news-list" id="news-list-area">
+                </ul>
+        </div>
+
+    </div>
+
+    <script>
+        // 1. 数据源 (模拟后台数据)
+        // 左侧大图数据
+        const featuredData = {
+            title: "2025年木版年画创新作品展...",
+            desc: "梁平木版年画非遗进校园活动，弘扬中华文化发展，精文锦绣观察发展，建设进德精会，非遗进校园活动圆满举行。",
+            // 这是一个占位图，请替换为你上传的截图中的舞台图片
+            image:"image/zxdtda.png"
+			
+        };
+
+        // 右侧列表数据
+        const newsData = [
+            { title: "<a href='https://www.cqcb.com/county/liangping/liangpingxinwen/2024-11-25/5706417_pc.html'> 2025年木版年画创新作品展</a>", date: "2025-05-10" },
+            { title: "<a href='https://www.cqrb.cn/shishi/2025-01-31/2165286_pc.html'>梁平年画艺术家受邀参加国际文化节</a>", date: "2025-04-28" },
+            { title: "<a href='https://www.163.com/dy/article/KI4A2B1605346936.html'>非遗＋教育_融合发展 </a>", date: "2025-04-28" },
+            { title: "<a href='https://caijing.chinadaily.com.cn/a/202507/11/WS6870d8dea3106af2b3c73ac4.html'>非遗文化进校园活动圆满结束</a>", date: "2025-04-28" },
+            { title: "<a href='http://sc.people.com.cn/n2/2025/1112/c345167-41409369.html'>梁平年画木版年画创新作品展启动</a>", date: "2025-05-10" },
+            { title: "<a href='https://www.cqrb.cn/shishi/2025-01-31/2165286_pc.html'>梁平年画艺术家春节特邀</a>", date: "2025-05-28" },
+            { title: "<a href='https://www.pacq.gov.cn/archives/216829.html'>2025年木版年画创新作品展 (第二期)</a>", date: "2025-05-10" }
+        ];
+
+        // 2. 渲染左侧焦点图函数
+        function renderFeatured() {
+            const container = document.getElementById('featured-area');
+            const html = `
+                <img src="${featuredData.image}" alt="${featuredData.title}">
+                <div class="featured-overlay">
+                    <h3>${featuredData.title}</h3>
+                    <p>${featuredData.desc}</p >
+                </div>
+            `;
+            container.innerHTML = html;
+        }
+
+        // 3. 渲染右侧新闻列表函数
+        function renderNewsList() {
+            const listContainer = document.getElementById('news-list-area');
+            let html = '';
+
+            newsData.forEach(item => {
+                html += `
+                    <li class="news-item">
+                        <span class="news-title">${item.title}</span>
+                        <span class="news-date">${item.date}</span>
+                    </li>
+                `;
+            });
+
+            listContainer.innerHTML = html;
+        }
+
+        // 4. 初始化执行
+        document.addEventListener('DOMContentLoaded', () => {
+            renderFeatured();
+            renderNewsList();
+            console.log("资讯动态页面加载完成");
+        });
+		
+		// 方式1：直接写死目标链接
+const imgLink = 'https://www.cqcb.com/county/liangping/liangpingxinwen/2024-11-25/5706417_pc.html'; 
+		// 获取焦点图容器
+const featuredSection = document.querySelector('.featured-section');
+
+// 1. 添加上手提示（鼠标变手型）
+featuredSection.style.cursor = 'pointer';
+
+// 2. 绑定点击跳转事件
+featuredSection.addEventListener('click', () => {
+  window.location.href = imgLink; // 当前页跳转
+  // 如需新标签页打开：window.open(imgLink, '_blank');
+});
+
+    </script>
+</body>
+</html>

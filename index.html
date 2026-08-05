@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>梁平木版年画</title>
+</head>
+<body style="margin:0; padding:0;">
+
+<script>
+    // 1. 修改 CSS 样式
+    const cssStyles = `
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "SimSun", "Songti SC", "Noto Serif SC", serif;
+            background-color: #f5f5f5;
+            overflow-x: hidden;
+        }
+
+        header {
+            background-color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 200px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            position: relative;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #333;
+        }
+        
+        .logo-icon {
+            background: black;
+            color: white;
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #555;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover { color:#5A0808; }
+        nav a.active {
+            color: #5A0808; 
+            border-bottom: 2px solid #5A0808;
+            padding-bottom: 5px;
+        }
+
+        /* --- Hero 区域修改 --- */
+        .hero {
+            /* 移除原来的纯色背景，因为我们要放轮播图 */
+            /* background-color: #901a1a; */ 
+            height: 900px;
+            width: 100%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            overflow: hidden; /* 隐藏溢出的图片 */
+        }
+
+        /* --- 新增：轮播图样式 --- */
+        .carousel-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0; /* 放在最底层 */
+        }
+
+        .carousel-track {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s ease-in-out; /* 平滑滚动效果 */
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* 保证图片填满且不变形 */
+            filter: brightness(0.7); /* 稍微变暗，让文字更清晰 */
+        }
+
+        /* --- 新增：左右按钮样式 --- */
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.3);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+            font-size: 24px;
+            padding: 15px 10px;
+            cursor: pointer;
+            z-index: 20;
+            transition: background 0.3s;
+        }
+
+        .carousel-btn:hover {
+            background-color: rgba(139, 69, 19, 0.8); /* 悬停变为棕色 */
+        }
+
+        .prev-btn { left: 20px; }
+        .next-btn { right: 20px; }
+
+        /* --- 原有内容样式微调 --- */
+        .content {
+            z-index: 10; /* 确保文字在图片上面 */
+            text-align: center;
+            position: relative;
+            top: -20px;
+        }
+
+        .main-title {
+            font-family: "STKaiti", "KaiTi", "楷体", serif;
+            font-size: 90px;
+            color: #fceabb;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+            margin-bottom: 10px;
+            letter-spacing: 5px;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #e0e0e0;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .btn {
+            background: linear-gradient(to bottom, #fceabb, #b8860b);
+            color: #fff;
+            padding: 12px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        .god-figure {
+            position: absolute;
+            bottom: 0;
+            height: 90%;
+            width: 560px;
+            z-index: 5; /* 门神图在轮播图之上，文字之下 */
+            pointer-events: none; /* 让点击事件穿透图片，方便点击按钮 */
+        }
+
+        .god-left { left: 0; display: flex; align-items: center; justify-content: center; }
+        .god-right { right: 0; display: flex; align-items: center; justify-content: center; }
+        
+    `;
+
+    const styleTag = document.createElement('style');
+    styleTag.textContent = cssStyles;
+    document.head.appendChild(styleTag);
+
+    const app = document.createElement('div');
+    
+    // 2. 修改 HTML 结构，插入轮播图 DOM
+    // 注意：请将 img/banner1.jpg 等替换为你实际的四张轮播图路径
+    app.innerHTML = `
+        <header>
+            <div class="logo">
+                <div class="logo-icon">梁</div>
+                梁平木版年画
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">首页</a ></li>
+                    <li><a href="../website_liang/liang_lishiyuanyuan.html">历史渊源</a ></li>
+                    <li><a href="../website_liang/liang_zhizuojiyi.html">制作技艺</a ></li>
+                    <li><a href="../website_liang/liang_zixundongtai.html">资讯动态</a ></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="hero">
+            <div class="carousel-wrapper">
+                <div class="carousel-track" id="track">
+                    <div class="carousel-slide">
+                        <img src="image/syelunbo4.png" alt="轮播图1" style="background:#901a1a"> 
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="image/syelunbo1.png" alt="轮播图2" style="background:#4a2c2c">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="image/syelunbo2.png" alt="轮播图3" style="background:#8b4513">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="image/syelunbo3.png" alt="轮播图4" style="background:#2c1b1b">
+                    </div>
+                </div>
+            </div>
+            
+            <button class="carousel-btn prev-btn" id="prevBtn">❮</button>
+            <button class="carousel-btn next-btn" id="nextBtn">❯</button>
+            
+
+            <div class="content">
+                <h1 class="main-title">梁平木版年画</h1>
+                <p class="subtitle">重庆市国家级非物质文化遗产</p >
+                <a href="https://www.cqrb.cn/shishi/2025-02-01/2165560_pc.html" class="btn">探索百年吉庆</a >
+            </div>
+
+           
+
+        </div>
+    `;
+
+    document.body.appendChild(app);
+
+    // 3. 添加轮播图 JavaScript 逻辑
+    (function initCarousel() {
+        const track = document.getElementById('track');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        
+        // 获取所有幻灯片
+        // 这里必须用 children，因为是 JS 生成的 DOM，确保获取准确
+        const slides = track.children; 
+        const totalSlides = slides.length;
+        let currentIndex = 0;
+        let autoPlayInterval;
+
+        // 核心切换函数
+        function updateCarousel() {
+            // 计算移动距离：当前索引 * -100%
+            const amountToMove = -(currentIndex * 100) + '%';
+            track.style.transform = `translateX(${amountToMove})`;
+        }
+
+        // 下一张
+        function nextSlide() {
+            if (currentIndex === totalSlides - 1) {
+                currentIndex = 0; // 如果是最后一张，回到第一张
+            } else {
+                currentIndex++;
+            }
+            updateCarousel();
+        }
+
+        // 上一张
+        function prevSlide() {
+            if (currentIndex === 0) {
+                currentIndex = totalSlides - 1; // 如果是第一张，跳到最后一张
+            } else {
+                currentIndex--;
+            }
+            updateCarousel();
+        }
+
+        // 绑定按钮事件
+        nextBtn.addEventListener('click', () => {
+            nextSlide();
+            resetTimer(); // 点击后重置计时器，防止刚点完就自动切
+        });
+
+        prevBtn.addEventListener('click', () => {
+            prevSlide();
+            resetTimer();
+        });
+
+        // 自动轮播功能
+        function startTimer() {
+            autoPlayInterval = setInterval(nextSlide, 5000); // 5000毫秒 = 5秒
+        }
+
+        function resetTimer() {
+            clearInterval(autoPlayInterval);
+            startTimer();
+        }
+
+        // 启动
+        startTimer();
+    })();
+
+</script>
+</body>
+</html>
+
+
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>底部导航</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        footer {
+            background-color: #5A0808; /* 深红色背景 */
+            color: #fff;
+            padding: 40px 100px;
+             font-family: "SimSun", "Songti SC", "Noto Serif SC", serif;
+        }
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .footer-column {
+            width: 45%;
+        }
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #fff;
+        }
+        .link-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .link-list li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        .link-list li a:hover {
+            color: #ffd700;
+        }
+        .contact-info {
+            margin-top: 20px;
+            font-size: 14px;
+            line-height: 33px;
+        }
+    </style>
+</head>
+<body>
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>快捷链接</h3>
+                <ul class="link-list" id="quickLinks">
+                    <li><a href="#">首页</a ></li>
+                    <li><a href="../website_liang/liang_zixundongtai.html">资讯动态</a ></li>
+                    <li><a href="../website_liang/liang_lishiyuanyuan.html">历史渊源</a ></li>
+                    <li><a href="https://www.unjs.com/z/1636551.html">梁平木版年画</a ></li>
+                    <li><a href="../website_liang/liang_zhizuojiyi.html">制作技艺</a ></li>
+                    <li><a href="https://www.ihchina.cn/#page1">非物质文化遗产</a ></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>联系我们</h3>
+                <div class="contact-info">
+                    <p>地点：重庆市国家级非物质文化遗产中心</p >
+                    <p>QQ邮箱：stt123123@qq.com</p >
+                    <p>联系电话：023-66666666</p >
+                </div>
+            </div>
+        </div>
+    </footer>
+
+   
+</body>
+</html>

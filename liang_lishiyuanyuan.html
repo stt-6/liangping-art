@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>梁平木版年画 - 历史渊源</title>
+    <style>
+        :root {
+            --bg-color: #fdf6e3; /* 仿古纸背景色 */
+            --text-primary: #333;
+            --text-secondary: #555;
+            --accent-color:#5A0808; /* 棕色/赭石色 */
+            --timeline-line: #5e4b35;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "SimSun", "Songti SC", "Noto Serif SC", serif; /* 使用衬线体体现古风 */
+            background-color: var(--bg-color);
+            background-image: linear-gradient(to bottom, rgba(255,255,255,0.2), rgba(0,0,0,0.05)); /* 简单的质感模拟 */
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        /* --- 顶部导航 --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 200px;
+            background: rgba(255, 255, 255, 0.5);
+            border-bottom: 1px solid #dcdcdc;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            background: black;
+            color: white;
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 16px;
+            padding-bottom: 5px;
+            transition: 0.3s;
+        }
+
+        nav a.active {
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--accent-color);
+        }
+		nav a:hover {
+            color: var(--accent-color);
+            
+        }
+
+        /* --- 卷轴背景装饰 (两侧) --- */
+        .scroll-border {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            width: 40px;
+            background: linear-gradient(90deg, #d2b48c 0%, #fdf6e3 100%);
+            box-shadow: 5px 0 10px rgba(0,0,0,0.1);
+            z-index: 50;
+        }
+        .scroll-left { left: 0; }
+        .scroll-right { right: 0; background: linear-gradient(-90deg, #d2b48c 0%, #fdf6e3 100%); }
+
+        /* --- 时间轴容器 --- */
+        .timeline-container {
+            max-width: 1000px;
+            margin: 60px auto;
+            position: relative;
+            padding: 20px 0;
+        }
+
+        /* 中间垂直线 */
+        .center-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: var(--timeline-line);
+            transform: translateX(-50%);
+        }
+
+        /* --- 单个时间节点 --- */
+        .timeline-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 80px;
+            position: relative;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.8s forwards;
+        }
+
+        /* 偶数项反转布局 (实现左右交替) */
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        /* 内容盒子 (一半宽度) */
+        .content-box {
+            width: 42%;
+            position: relative;
+        }
+
+        /* 图片样式 */
+        .img-wrapper {
+            border: 8px solid #eaddcf; /* 仿画框边框 */
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+            background: #fff;
+        }
+        
+        .img-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+            sepia: 0.3; /*以此滤镜增加复古感*/
+        }
+
+        /* 文字样式 */
+        .text-content {
+            padding: 20px;
+        }
+
+        .text-content h2 {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .text-content p {
+            line-height: 1.8;
+            color: #666;
+            font-size: 15px;
+            text-align: justify;
+        }
+
+        /* --- 中间的时间点 --- */
+        .dot {
+            width: 20px;
+            height: 20px;
+            background: #d4a066;
+            border: 4px solid #fff;
+            border-radius: 50%;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 0 2px #d4a066; /* 双层圆圈效果 */
+            z-index: 2;
+        }
+
+        /* --- 装饰性云纹 (CSS模拟) --- */
+        .cloud-bg {
+            position: absolute;
+            opacity: 0.1;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        /* 动画 */
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="scroll-border scroll-left"></div>
+    <div class="scroll-border scroll-right"></div>
+
+    <header>
+        <div class="logo">
+            <span class="logo-icon">梁</span> 梁平木版年画
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">首页</a ></li>
+                <li><a href="#" class="active">历史渊源</a ></li>
+                <li><a href="../website_liang/liang_zhizuojiyi.html">制作技艺</a ></li>
+                <li><a href="../website_liang/liang_zixundongtai.html">资讯动态</a ></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="timeline-container" id="timelineList">
+        <div class="center-line"></div>
+        </main>
+
+    <script>
+        // 1. 定义数据源 (模拟数据库数据)
+        // 注意：图片使用了占位符，你需要替换为真实的图片路径
+       const timelineData = [
+    {
+        title: "明代起源",
+        desc: "明代木版年画源人起源，梁平木版年画的代流，耕织统一创造极源。就原以来，其他起十个百典祈光德、碰历文章、圆新、重新距的发貌之来蓄。",
+        // 相对路径：HTML文件同级的image文件夹下的图片
+        imgSrc: "image/lsyy1.png" 
+    },
+    {
+        title: "清代鼎盛",
+        desc: "梁平木版年画呈现出“家家印年画，户户贴门神”的鼎盛景象。乃至温岭年进代工的制微，博物敏锐2653年，历史带类制造了解一样的历代。",
+        imgSrc: "image/lsyy2.png"
+    },
+    {
+        title: "当代传承",
+        desc: "国家市非物质文化遗产位立，企业电子3脉、当代传承、梁平木版年画博系统中心，是有汲家文化之苏。",
+        imgSrc: "image/lsyy3.png"
+    }
+];
+
+        // 2. 获取容器
+        const container = document.getElementById('timelineList');
+
+        // 3. 渲染函数
+        function renderTimeline() {
+            timelineData.forEach((item, index) => {
+                // 创建最外层的时间轴项目 div
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'timeline-item';
+                
+                // 增加一点动画延迟，让它们依次出现
+                itemDiv.style.animationDelay = `${index * 0.3}s`;
+
+                // 创建图片部分 HTML
+                const imgHTML = `
+                    <div class="content-box">
+                        <div class="img-wrapper">
+                            <img src="${item.imgSrc}" alt="${item.title}">
+                        </div>
+                    </div>
+                `;
+
+                // 创建文字部分 HTML
+                const textHTML = `
+                    <div class="content-box text-content">
+                        <h2>${item.title}</h2>
+                        <p>${item.desc}</p >
+                    </div>
+                `;
+
+                // 创建中间的点
+                const dotHTML = `<div class="dot"></div>`;
+
+                // 组装逻辑
+                // CSS 中使用了 :nth-child(even) { flex-direction: row-reverse }
+                // 所以我们只需要统一结构：左边是图片位置，右边是文字位置
+                // 浏览器渲染时会自动通过CSS将偶数行的左右对调
+                
+                // 注意：原图中第一行是图在左，文在右。
+                // 第二行是文在左，图在右。
+                // 我们的CSS flex-direction: row-reverse 会把 DOM 顺序倒过来显示。
+                // 默认DOM顺序：[元素1] [点] [元素2]
+                // 奇数行(row): 元素1(左) - 点 - 元素2(右)
+                // 偶数行(reverse): 元素2(左) - 点 - 元素1(右)
+                
+                // 为了匹配原图逻辑：
+                // 奇数行（明代）：图(左) 文(右) -> DOM应为: [图] [点] [文]
+                // 偶数行（清代）：文(左) 图(右) -> DOM应为: [图] [点] [文] (因为CSS反转了，图会跑到右边)
+                
+                // 所以我们不需要在JS里判断奇偶交换HTML内容，只需要保持结构一致，CSS会处理布局。
+                itemDiv.innerHTML = imgHTML + dotHTML + textHTML;
+
+                // 添加到主容器
+                container.appendChild(itemDiv);
+            });
+        }
+
+        // 4. 执行渲染
+        renderTimeline();
+
+    </script>
+</body>
+</html>
